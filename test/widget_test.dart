@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ivoire_finance/core/utils/fcfa_formatter.dart';
+import 'package:notimoni/core/utils/fcfa_formatter.dart';
 
 void main() {
   test('formats FCFA values', () {

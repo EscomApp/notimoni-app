@@ -10,7 +10,7 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,
-            "ivoire_finance/notification_listener"
+            "notimoni/notification_listener"
         ).setMethodCallHandler { call, result ->
             if (call.method == "startListener") {
                 val intent = Intent(this, FinanceNotificationListenerService::class.java)

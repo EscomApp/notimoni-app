@@ -1,11 +1,11 @@
 {
-    "name": "ivoire_finance",
-    "short_name": "ivoire_finance",
+    "name": "notimoni",
+    "short_name": "notimoni",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Notimoni",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

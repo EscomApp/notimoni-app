@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
-import 'package:ivoire_finance/features/transactions/presentation/bloc/transaction_bloc.dart';
-import 'package:ivoire_finance/features/transactions/presentation/widgets/transaction_tile.dart';
+import 'package:notimoni/features/transactions/presentation/bloc/transaction_bloc.dart';
+import 'package:notimoni/features/transactions/presentation/widgets/transaction_tile.dart';
 
 class TransactionsScreen extends StatelessWidget {
   const TransactionsScreen({super.key});

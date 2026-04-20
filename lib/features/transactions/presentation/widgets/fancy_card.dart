@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-
-import 'package:flutter/material.dart';
+import 'package:notimoni/core/theme/app_colors.dart';
 
 class AsymmetricCardClipper extends CustomClipper<Path> {
   @override
@@ -64,12 +63,12 @@ class FancyCard extends StatelessWidget {
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: [
-              Colors.lightBlue,
-              Colors.lightBlue.shade200,
+             AppColors.action,
+            AppColors.action.withValues(alpha: 0.5),
              
             ],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
           ),
         ),
         padding: EdgeInsets.all(20),

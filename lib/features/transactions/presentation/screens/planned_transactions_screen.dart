@@ -3,10 +3,10 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
-import 'package:ivoire_finance/core/utils/fcfa_formatter.dart';
-import 'package:ivoire_finance/features/transactions/domain/entities/planned_transaction.dart';
-import 'package:ivoire_finance/features/transactions/domain/entities/transaction_item.dart';
-import 'package:ivoire_finance/features/transactions/presentation/bloc/transaction_bloc.dart';
+import 'package:notimoni/core/utils/fcfa_formatter.dart';
+import 'package:notimoni/features/transactions/domain/entities/planned_transaction.dart';
+import 'package:notimoni/features/transactions/domain/entities/transaction_item.dart';
+import 'package:notimoni/features/transactions/presentation/bloc/transaction_bloc.dart';
 
 class PlannedTransactionsScreen extends StatelessWidget {
   const PlannedTransactionsScreen({super.key});

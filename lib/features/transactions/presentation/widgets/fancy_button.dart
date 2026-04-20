@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+import 'package:notimoni/core/theme/app_colors.dart';
 
 class FancyBottomBar extends StatelessWidget {
    final List<BottomBarItem> items; // 0, 2 ou 4 max
@@ -52,7 +52,7 @@ class FancyBottomBar extends StatelessWidget {
                       color: Colors.white,
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.15),
+                          color: Colors.black.withValues(alpha: 0.15),
                           blurRadius: 20,
                           offset: Offset(0, -6),
                         )
@@ -109,8 +109,8 @@ class FancyBottomBar extends StatelessWidget {
                     shape: BoxShape.circle,
                     gradient: LinearGradient(
                       colors: [
-                        Colors.lightBlue,
-                        Colors.lightBlue.shade200,
+                        AppColors.action,
+                        AppColors.action.withValues(alpha: 0.5),
                       ],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,

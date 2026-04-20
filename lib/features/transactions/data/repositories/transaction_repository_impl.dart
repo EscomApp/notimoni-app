@@ -1,9 +1,35 @@
-import 'package:ivoire_finance/features/transactions/data/datasources/local_storage_service.dart';
-import 'package:ivoire_finance/features/transactions/domain/entities/planned_transaction.dart';
-import 'package:ivoire_finance/features/transactions/domain/entities/transaction_item.dart';
-import 'package:ivoire_finance/features/transactions/domain/repositories/transaction_repository.dart';
+import 'package:notimoni/features/transactions/data/datasources/local_storage_service.dart';
+import 'package:notimoni/features/transactions/data/datasources/transaction_remote_datasource.dart';
+import 'package:notimoni/features/transactions/domain/entities/dashboard_stats.dart';
+import 'package:notimoni/features/transactions/domain/entities/planned_transaction.dart';
+import 'package:notimoni/features/transactions/domain/entities/transaction_item.dart';
+import 'package:notimoni/features/transactions/domain/repositories/transaction_repository.dart';
 
 class TransactionRepositoryImpl implements TransactionRepository {
+  final TransactionRemoteDataSource remote;
+    // final LocalStorageService local;
+
+    TransactionRepositoryImpl({
+      required this.remote,
+      // required this.local,
+    });
+
+    @override
+  Future<DashboardStats> getDashboardStats({
+    required String userId,
+    required String period,
+  }) async {
+    final data = await remote.getDashboardStats(
+      userId: userId,
+      period: period,
+    );
+
+    return DashboardStats.fromJson(data);
+  }
+
+
+
+
   @override
   List<TransactionItem> getTransactions() {
     return LocalStorageService.transactionBox().values
@@ -65,4 +91,6 @@ class TransactionRepositoryImpl implements TransactionRepository {
     await LocalStorageService.categoriesBox().add(category);
     await LocalStorageService.categoryKeywordsBox().put(category, keywords);
   }
+
+
 }

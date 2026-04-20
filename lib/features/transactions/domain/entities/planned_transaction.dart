@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:ivoire_finance/features/transactions/domain/entities/transaction_item.dart';
+import 'package:notimoni/features/transactions/domain/entities/transaction_item.dart';
 
 class PlannedTransaction extends Equatable {
   const PlannedTransaction({

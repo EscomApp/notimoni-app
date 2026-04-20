@@ -11,6 +11,20 @@ class LoadAllData extends TransactionEvent {
   const LoadAllData();
 }
 
+/// 🔥 RPC DASHBOARD STATS (NEW)
+class LoadDashboardStats extends TransactionEvent {
+  const LoadDashboardStats({
+    required this.userId,
+    required this.period,
+  });
+
+  final String userId;
+  final String period;
+
+  @override
+  List<Object?> get props => [userId, period];
+}
+
 class AddTransactionEvent extends TransactionEvent {
   const AddTransactionEvent(this.transaction);
   final TransactionItem transaction;

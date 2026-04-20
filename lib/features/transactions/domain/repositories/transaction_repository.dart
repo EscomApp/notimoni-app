@@ -1,5 +1,6 @@
-import 'package:ivoire_finance/features/transactions/domain/entities/planned_transaction.dart';
-import 'package:ivoire_finance/features/transactions/domain/entities/transaction_item.dart';
+import 'package:notimoni/features/transactions/domain/entities/dashboard_stats.dart';
+import 'package:notimoni/features/transactions/domain/entities/planned_transaction.dart';
+import 'package:notimoni/features/transactions/domain/entities/transaction_item.dart';
 
 abstract class TransactionRepository {
   List<TransactionItem> getTransactions();
@@ -12,4 +13,8 @@ abstract class TransactionRepository {
   Future<void> updatePlanned(PlannedTransaction item);
   Future<void> deletePlanned(String id);
   Future<void> saveCategory(String category, List<String> keywords);
+   Future<DashboardStats> getDashboardStats({
+    required String userId,
+    required String period,
+  });
 }

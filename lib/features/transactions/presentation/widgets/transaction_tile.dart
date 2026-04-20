@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:ivoire_finance/core/theme/app_colors.dart';
-import 'package:ivoire_finance/core/utils/fcfa_formatter.dart';
-import 'package:ivoire_finance/features/transactions/domain/entities/transaction_item.dart';
+import 'package:notimoni/core/theme/app_colors.dart';
+import 'package:notimoni/core/utils/fcfa_formatter.dart';
+import 'package:notimoni/features/transactions/domain/entities/transaction_item.dart';
 
 class TransactionTile extends StatelessWidget {
   const TransactionTile({super.key, required this.item});

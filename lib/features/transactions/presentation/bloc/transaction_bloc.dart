@@ -2,9 +2,9 @@ import 'dart:math';
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:ivoire_finance/features/transactions/domain/entities/planned_transaction.dart';
-import 'package:ivoire_finance/features/transactions/domain/entities/transaction_item.dart';
-import 'package:ivoire_finance/features/transactions/domain/repositories/transaction_repository.dart';
+import 'package:notimoni/features/transactions/domain/entities/planned_transaction.dart';
+import 'package:notimoni/features/transactions/domain/entities/transaction_item.dart';
+import 'package:notimoni/features/transactions/domain/repositories/transaction_repository.dart';
 
 part 'transaction_event.dart';
 part 'transaction_state.dart';
@@ -19,6 +19,8 @@ class TransactionBloc extends Bloc<TransactionEvent, TransactionState> {
     on<MarkPlannedCompletedEvent>(_onMarkPlannedDone);
     on<DeletePlannedTransactionEvent>(_onDeletePlanned);
     on<AddCategoryEvent>(_onAddCategory);
+    on<LoadDashboardStats>(_onLoadDashboardStats);
+
   }
 
   final TransactionRepository repository;
@@ -109,7 +111,33 @@ class TransactionBloc extends Bloc<TransactionEvent, TransactionState> {
     await repository.saveCategory(event.name, event.keywords);
     add(const LoadAllData());
   }
+
+  Future<void> _onLoadDashboardStats(
+  LoadDashboardStats event,
+  Emitter<TransactionState> emit,
+) async {
+  emit(state.copyWith(isStatsLoading: true));
+
+  try {
+    final stats = await repository.getDashboardStats(
+      userId: event.userId,
+      period: event.period,
+    );
+
+    emit(state.copyWith(
+      totalIncome: stats.totalIncome,
+      totalExpense: stats.totalExpense,
+      balance: stats.balance,
+      isStatsLoading: false,
+    ));
+  } catch (e) {
+    emit(state.copyWith(isStatsLoading: false));
+  }
+}
+
 }
 
 String _id() =>
     '${DateTime.now().microsecondsSinceEpoch}-${Random().nextInt(999)}';
+
+

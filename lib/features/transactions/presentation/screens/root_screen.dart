@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
-import 'package:ivoire_finance/features/transactions/presentation/screens/add_transaction_screen.dart';
-import 'package:ivoire_finance/features/transactions/presentation/screens/categories_screen.dart';
-import 'package:ivoire_finance/features/transactions/presentation/screens/home_screen.dart';
-import 'package:ivoire_finance/features/transactions/presentation/screens/planned_transactions_screen.dart';
-import 'package:ivoire_finance/features/transactions/presentation/screens/transactions_screen.dart';
-import 'package:ivoire_finance/features/transactions/presentation/widgets/fancy_button.dart';
-import 'package:iconify_flutter/iconify_flutter.dart';
-import 'package:iconify_flutter/icons/mdi.dart';
-import 'package:ivoire_finance/features/transactions/presentation/widgets/gradient_icon.dart';
+import 'package:notimoni/core/theme/app_colors.dart';
+import 'package:notimoni/features/categories/presentation/screens/categories_screen.dart';
+import 'package:notimoni/features/transactions/presentation/screens/home_screen.dart';
+import 'package:notimoni/features/transactions/presentation/screens/planned_transactions_screen.dart';
+import 'package:notimoni/features/transactions/presentation/screens/transactions_screen.dart';
+import 'package:notimoni/features/transactions/presentation/widgets/fancy_button.dart';
+import 'package:notimoni/features/transactions/presentation/widgets/gradient_icon.dart';
+import 'package:notimoni/features/transactions/presentation/widgets/header_home.dart';
+import 'package:notimoni/features/transactions/presentation/widgets/sidebar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 
@@ -21,6 +21,8 @@ class RootScreen extends StatefulWidget {
 
 class _RootScreenState extends State<RootScreen> {
   int index = 0;
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+
 
     @override
   void initState() {
@@ -64,11 +66,31 @@ class _RootScreenState extends State<RootScreen> {
     final pages = const [
       HomeScreen(),
       TransactionsScreen(),
-      PlannedTransactionsScreen(),
       CategoriesScreen(),
+      PlannedTransactionsScreen(),
+      
     ];
 
     return Scaffold(
+      key: _scaffoldKey,
+      appBar : AppBar(
+        backgroundColor:AppColors.action,
+        title: HeaderHome(
+          username:'Orlando Djama',
+          onMenuPressed: () {
+            print("Clic sur profil");
+        _scaffoldKey.currentState?.openDrawer();
+      },
+          ),
+        actions: [],
+        centerTitle: false,
+        automaticallyImplyLeading: false,
+        ) ,
+      drawer: Drawer(
+          elevation: 16,
+          child: SidebarWidget(),
+          backgroundColor:AppColors.action
+        ),
       body: pages[index],
       // floatingActionButton: FloatingActionButton(
       //   onPressed: () => Navigator.of(
@@ -81,7 +103,7 @@ class _RootScreenState extends State<RootScreen> {
         decoration: BoxDecoration(
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.15),
+              color: Colors.black.withValues(alpha: 0.15),
               blurRadius: 20,
               offset: Offset(0, 70), // 👈 ombre vers le haut
             ),
@@ -108,7 +130,7 @@ class _RootScreenState extends State<RootScreen> {
             BottomBarItem(
               icon: GestureDetector(
                 onTap: () => setTab(2),
-                child: buildIcon(name: 2, icon: Iconsax.notification , iconClic : Iconsax.notification5),
+                child: buildIcon(name: 2, icon: Iconsax.setting , iconClic : Iconsax.setting_2),
               ),
               onTap: () => setTab(2),
             ),
@@ -122,7 +144,7 @@ class _RootScreenState extends State<RootScreen> {
             ],
             fab: FabConfig(
               icon: Icon(Iconsax.microphone5,size:25, color: Colors.white),
-              onTap: () => print("FAB clicked"),
+              onTap: () {},
             ),
           )
 

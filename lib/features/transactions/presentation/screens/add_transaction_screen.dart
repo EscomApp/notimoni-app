@@ -5,11 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lottie/lottie.dart';
 import 'package:speech_to_text/speech_to_text.dart';
-import 'package:ivoire_finance/core/theme/app_colors.dart';
-import 'package:ivoire_finance/core/utils/fcfa_formatter.dart';
-import 'package:ivoire_finance/features/transactions/domain/entities/transaction_item.dart';
-import 'package:ivoire_finance/features/transactions/presentation/bloc/transaction_bloc.dart';
-import 'package:ivoire_finance/features/transactions/presentation/bloc/voice_input_bloc.dart';
+import 'package:notimoni/core/theme/app_colors.dart';
+import 'package:notimoni/core/utils/fcfa_formatter.dart';
+import 'package:notimoni/features/transactions/domain/entities/transaction_item.dart';
+import 'package:notimoni/features/transactions/presentation/bloc/transaction_bloc.dart';
+import 'package:notimoni/features/transactions/presentation/bloc/voice_input_bloc.dart';
 
 class AddTransactionScreen extends StatefulWidget {
   const AddTransactionScreen({super.key});
